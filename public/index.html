@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat en Temps Réel</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+  <div class="chat-container">
+    <header class="chat-header">
+      <h1><i class="fas fa-comments"></i> Chat Socket.IO</h1>
+      <div id="room-name"></div>
+      <a href="/" id="leave-btn" class="btn">Quitter</a>
+    </header>
+    
+    <main class="chat-main">
+      <div class="chat-sidebar">
+        <h3><i class="fas fa-users"></i> Utilisateurs</h3>
+        <ul id="users"></ul>
+      </div>
+      <div class="chat-messages" id="chat-messages"></div>
+    </main>
+    
+    <div class="chat-form-container">
+      <form id="chat-form">
+        <input
+          id="msg"
+          type="text"
+          placeholder="Entrez votre message..."
+          required
+          autocomplete="off"
+        />
+        <button class="btn"><i class="fas fa-paper-plane"></i> Envoyer</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="join-container" id="join-container">
+    <header class="join-header">
+      <h1><i class="fas fa-rocket"></i> Chat Socket.IO</h1>
+    </header>
+    <main class="join-main">
+      <form id="join-form">
+        <div class="form-control">
+          <label for="username">Nom d'utilisateur</label>
+          <input
+            type="text"
+            name="username"
+            id="username"
+            placeholder="Entrez votre pseudo..."
+            required
+          />
+        </div>
+        <div class="form-control">
+          <label for="room">Salon</label>
+          <select name="room" id="room">
+            <option value="Général">Général</option>
+            <option value="Technologie">Technologie</option>
+            <option value="Musique">Musique</option>
+            <option value="Sports">Sports</option>
+            <option value="Jeux">Jeux</option>
+            <option value="custom">Créer un salon...</option>
+          </select>
+        </div>
+        <div class="form-control" id="custom-room-container" style="display: none;">
+          <label for="customRoom">Nom du salon personnalisé</label>
+          <input
+            type="text"
+            name="customRoom"
+            id="customRoom"
+            placeholder="Entrez le nom du salon..."
+          />
+        </div>
+        <button type="submit" class="btn">Rejoindre</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/client.js"></script>
+</body>
+</html>
